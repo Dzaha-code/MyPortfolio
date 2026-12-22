@@ -1,0 +1,570 @@
+/* ==================================================================
+   Footer — colophon index, legal, monumental DZANX × Jupiter stage
+   ================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 3;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Top zone ---------------------------------------------------- */
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.82fr) minmax(0, 2.18fr);
+  gap: clamp(36px, 4.5vw, 76px);
+  padding-block: clamp(60px, 6.5vw, 100px) clamp(48px, 5vw, 76px);
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.footer__brand-mark {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.footer__note {
+  max-width: 37ch;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.55vw, 24px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.footer__status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--line-mid);
+  border-radius: 999px;
+  background: rgba(242, 240, 236, 0.025);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.footer__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201, 142, 99, 0.16);
+}
+
+.footer__status-meta {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 44px);
+}
+
+.footer__col {
+  min-width: 0;
+}
+
+.footer__col-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--ink-soft);
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.footer__link,
+.footer__nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: rgba(242, 240, 236, 0.82);
+  cursor: pointer;
+  transition: color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.footer__nav-link:hover {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.footer__link:hover {
+  color: var(--ink);
+}
+
+.footer__link--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-height: 42px;
+  padding-block: 4px;
+}
+
+.footer__link-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.footer__link-row svg {
+  color: var(--ink-soft);
+  transition: transform 0.25s var(--ease), color 0.22s var(--ease);
+}
+
+.footer__link:hover .footer__link-row svg {
+  transform: translate(2px, -2px);
+  color: var(--ink);
+}
+
+.footer__link-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  overflow-wrap: anywhere;
+  transition: color 0.22s var(--ease);
+}
+
+.footer__link:hover .footer__link-meta {
+  color: var(--ink-soft);
+}
+
+.footer__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+}
+
+.footer__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.footer__fact dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.footer__fact dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(242, 240, 236, 0.86);
+}
+
+/* ---- Legal + attribution ---------------------------------------- */
+.footer__legal-wrap {
+  padding-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+.footer__legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.footer__rights {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.footer__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-mid);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  transition: color 0.22s var(--ease), border-color 0.22s var(--ease),
+    background-color 0.22s var(--ease);
+}
+
+.footer__icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: rgba(242, 240, 236, 0.035);
+}
+
+.footer__credit {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.footer__credit p {
+  max-width: 78ch;
+}
+
+.footer__credit a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 240, 236, 0.24);
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.footer__credit a:hover {
+  color: var(--ink);
+}
+
+.footer__to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 32px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--ink-soft);
+  transition: color 0.2s;
+}
+
+.footer__to-top:hover {
+  color: var(--ink);
+}
+
+.footer__to-top span {
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+.footer__to-top:hover span {
+  transform: translateY(-2px);
+}
+
+/* ---- Monumental stage -------------------------------------------- */
+.footer-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #050505;
+  border-top: 1px solid var(--line);
+}
+
+.footer-stage__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-block: clamp(24px, 4vh, 44px) clamp(14px, 2.2vh, 22px);
+  min-height: clamp(440px, 60svh, 680px);
+}
+
+.footer-stage__jupiter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--gutter);
+  z-index: 1;
+  width: min(44vw, 620px);
+  min-width: 300px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.footer-stage__jupiter:active {
+  cursor: grabbing;
+}
+
+.footer-stage__jupiter .jupiter-ascii {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.jupiter-ascii__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-stage__word {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin: 0 0 clamp(10px, 1.8vh, 18px) -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(88px, 16vw, 240px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.footer-stage__readout {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.footer-stage__status {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.footer-stage__lock {
+  white-space: nowrap;
+}
+
+.footer-stage__sep {
+  width: 16px;
+  height: 1px;
+  background: rgba(242, 240, 236, 0.28);
+}
+
+.footer-callout {
+  position: absolute;
+  right: var(--gutter);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.footer-callout--orbit {
+  top: clamp(22px, 4vh, 40px);
+}
+
+.footer-callout--earth {
+  bottom: clamp(22px, 4vh, 40px);
+}
+
+.footer-callout__primary {
+  color: rgba(242, 240, 236, 0.88);
+}
+
+.footer-callout__secondary {
+  color: var(--ink-soft);
+}
+
+.footer-stage__leaders {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.footer-stage__leaders line {
+  stroke: rgba(242, 240, 236, 0.24);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- Responsive --------------------------------------------------- */
+@media (max-width: 1100px) {
+  .footer__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .footer__brand {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer__top {
+    gap: 34px;
+    padding-block: 52px 40px;
+  }
+
+  .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 24px;
+  }
+
+  .footer__legal {
+    flex-wrap: wrap;
+  }
+
+  .footer__credit {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer__to-top {
+    align-self: flex-start;
+  }
+
+  .footer-stage__inner {
+    --jup-h: clamp(316px, 82vw, 368px);
+    justify-content: flex-start;
+    min-height: clamp(440px, 60svh, 680px);
+    padding-top: 0;
+    padding-bottom: 18px;
+  }
+
+  /* Mobile: Jupiter stacks above the DZANX baseline. */
+  .footer-stage__jupiter {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    height: var(--jup-h);
+  }
+
+  .footer-stage__word {
+    margin-top: 6px;
+    margin-bottom: auto;
+  }
+
+  .footer-callout--orbit {
+    top: 10px;
+  }
+
+  .footer-callout--earth {
+    top: calc(var(--jup-h) - 48px);
+    bottom: auto;
+  }
+
+  .footer-stage__leaders {
+    display: none;
+  }
+
+  .footer-stage__readout {
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 359px) {
+  .footer__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__nav-link,
+  .footer__link,
+  .footer__link-row svg,
+  .footer__to-top span {
+    transition: none;
+  }
+
+  .footer__nav-link:hover {
+    transform: none;
+  }
+
+  .footer__to-top:hover span {
+    transform: none;
+  }
+}

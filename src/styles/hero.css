@@ -1,0 +1,526 @@
+/* ------------------------------------------------------------------
+   Plate 02 — Event Horizon hero (full-bleed, non-overlapping)
+   ------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-h));
+  overflow: clip;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Dark pool on the copy side so display type stays crisp over the outer dust. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 5, 5, 0.94) 0%,
+    rgba(5, 5, 5, 0.74) 26%,
+    rgba(5, 5, 5, 0.22) 44%,
+    rgba(5, 5, 5, 0) 58%
+  );
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 3;
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(32px, 6vh, 72px);
+  padding-bottom: clamp(96px, 12vh, 132px);
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+}
+
+/* ---- eyebrow ---- */
+.hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(20px, 3vh, 32px);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  color: var(--ink-soft);
+}
+
+.hero__eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px rgba(242, 240, 236, 0.12);
+}
+
+.hero__avail {
+  color: var(--ink);
+}
+
+/* ---- headline ---- */
+.hero__title {
+  margin-left: -0.04em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(52px, 6.8vw, 108px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero__title-lead {
+  display: block;
+}
+
+/* Designation line — JetBrains Mono 500 uppercase, tracked like a mission readout. */
+.hero__title-tail {
+  display: block;
+  margin-top: 0.14em;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.64em;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* ---- identity + bio ---- */
+.hero__role {
+  margin-top: clamp(22px, 3.2vh, 34px);
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.hero__lead {
+  max-width: 42ch;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(24px, 3.6vh, 36px);
+}
+
+.hero__actions .btn {
+  min-height: 50px;
+  padding: 0 22px;
+}
+
+/* ---- full-bleed black hole stage (offset ~64% X / 50% Y) ---- */
+.hero__scene {
+  position: absolute;
+  z-index: 1;
+  left: 64%;
+  top: 50%;
+  width: min(1120px, 104vh, 120vw);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    #000 44%,
+    rgba(0, 0, 0, 0.62) 58%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    #000 44%,
+    rgba(0, 0, 0, 0.62) 58%,
+    transparent 76%
+  );
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.scene__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.scene.is-webgl .scene__canvas {
+  opacity: 1;
+}
+
+/* Optional Three.js GLB layer (fades in over the shader once decoded). */
+.scene__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease);
+}
+
+.scene.is-model .scene__gl {
+  opacity: 1;
+}
+
+.orbit-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+
+.scene.is-webgl .orbit-fallback {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------
+   Ring callout nodes
+   Desktop: hollow nodes only; leader line + frosted card reveal on
+   hover / focus / tap. Labels never rest on top of the headline.
+   ------------------------------------------------------------------ */
+.hero__callouts {
+  display: none;
+}
+
+.hero__mobile {
+  position: relative;
+  z-index: 5;
+  display: block;
+  padding-bottom: 16px;
+}
+
+.callout {
+  color: var(--ink);
+  text-align: left;
+}
+
+.callout__node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  z-index: 2;
+  border: 1px solid rgba(242, 240, 236, 0.85);
+  border-radius: 50%;
+  background: rgba(5, 5, 5, 0.35);
+  transition: background-color 0.3s var(--ease), box-shadow 0.35s var(--ease),
+    transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.callout__body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.callout__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.callout__text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.callout__micro {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---- desktop overlay variant ---- */
+.callout--overlay {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.callout--overlay:focus-visible {
+  outline: none;
+}
+
+.callout__line {
+  position: absolute;
+  left: 19px;
+  top: -36px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+
+.callout--left .callout__line {
+  left: auto;
+  right: 19px;
+  transform: scaleX(-1);
+}
+
+.callout__line line {
+  stroke: rgba(242, 240, 236, 0.55);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.65s var(--ease), stroke 0.3s var(--ease);
+}
+
+.callout--overlay .callout__body {
+  position: absolute;
+  top: -38px;
+  width: 238px;
+  padding: 14px 16px 15px;
+  background: rgba(8, 8, 8, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(242, 240, 236, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease), transform 0.55s var(--ease), visibility 0.4s;
+}
+
+.callout--right .callout__body {
+  left: calc(100% + 73px);
+  transform: translateX(-8px);
+}
+
+.callout--left .callout__body {
+  right: calc(100% + 73px);
+  left: auto;
+  align-items: flex-end;
+  text-align: right;
+  transform: translateX(8px);
+}
+
+.callout--overlay:hover .callout__node,
+.callout--overlay.is-active .callout__node,
+.callout--overlay:focus-visible .callout__node {
+  background: var(--ink);
+  box-shadow: 0 0 0 6px rgba(242, 240, 236, 0.14);
+  transform: scale(1.05);
+}
+
+.callout--overlay:focus-visible .callout__node {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--focus-ring);
+}
+
+.callout--overlay:hover .callout__line,
+.callout--overlay.is-active .callout__line,
+.callout--overlay:focus-visible .callout__line {
+  opacity: 1;
+}
+
+.callout--overlay:hover .callout__line line,
+.callout--overlay.is-active .callout__line line,
+.callout--overlay:focus-visible .callout__line line {
+  stroke-dashoffset: 0;
+  stroke: rgba(242, 240, 236, 0.7);
+}
+
+.callout--overlay:hover .callout__body,
+.callout--overlay.is-active .callout__body,
+.callout--overlay:focus-visible .callout__body {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* ---- mobile / tablet list variant ---- */
+.hero__callout-list {
+  border-top: 1px solid var(--line);
+}
+
+.hero__callout-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.callout--list {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 12px;
+  width: 100%;
+  padding: 16px 0 15px;
+  background: none;
+  cursor: pointer;
+}
+
+.callout--list .callout__node {
+  position: relative;
+  left: 0;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  margin: 0 0 0 2px;
+}
+
+.callout--list.is-active .callout__node {
+  background: var(--ink);
+}
+
+.callout--list .callout__text {
+  font-size: 16px;
+}
+
+.callout--list:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------------ */
+@media (min-width: 1180px) {
+  .hero__callouts {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .hero__mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 1179px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .hero__inner {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: clamp(36px, 7vh, 68px);
+    padding-bottom: 6px;
+  }
+
+  .hero__copy {
+    max-width: 640px;
+  }
+
+  .hero__scene {
+    position: relative;
+    left: auto;
+    top: auto;
+    order: 2;
+    width: min(560px, 100%);
+    margin: clamp(14px, 4vh, 30px) auto 0;
+    aspect-ratio: 1 / 0.92;
+    transform: none;
+  }
+
+  .hero__title {
+    font-size: clamp(50px, 11.4vw, 104px);
+  }
+
+  .hero__mobile {
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__title {
+    font-size: clamp(44px, 13vw, 68px);
+  }
+
+  .hero__title-tail {
+    margin-top: 0.18em;
+    font-size: 0.68em;
+  }
+
+  .hero__eyebrow {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .hero__role {
+    font-size: 11px;
+  }
+
+  .hero__lead {
+    font-size: 15px;
+  }
+
+  .hero__actions {
+    gap: 10px;
+  }
+
+  .hero__actions .magnetic {
+    flex: 1 1 auto;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+  }
+
+  .hero__scene {
+    width: calc(100% + 24px);
+    margin-left: -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__canvas,
+  .scene__gl,
+  .orbit-fallback,
+  .callout__body,
+  .callout__line,
+  .callout__line line,
+  .callout__node {
+    transition-duration: 0.001ms !important;
+  }
+}

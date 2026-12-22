@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Study Blog — abstraction</title>
+  <desc id="d2">Monochrome editorial page wireframe with a headline block, paragraph lines, and an index sidebar.</desc>
+  <defs>
+    <pattern id="grid2" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="rgba(245,245,245,0.07)" stroke-width="1" stroke-dasharray="2 8"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#070707"/>
+  <rect width="1600" height="1000" fill="url(#grid2)"/>
+
+  <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="19" letter-spacing="3" fill="#A3A3A3">
+    <text x="64" y="76">FIELD 02 / STUDY LOG</text>
+    <text x="1536" y="76" text-anchor="end">ENTRY — INDEX</text>
+  </g>
+
+  <!-- page frame -->
+  <rect x="96" y="146" width="1408" height="736" fill="none" stroke="rgba(245,245,245,0.20)" stroke-width="1"/>
+  <path d="M96 194H1504" stroke="rgba(245,245,245,0.14)" stroke-width="1" stroke-dasharray="2 8"/>
+  <g fill="rgba(245,245,245,0.45)">
+    <rect x="124" y="164" width="10" height="10"/>
+    <rect x="146" y="164" width="10" height="10" fill="none" stroke="rgba(245,245,245,0.45)"/>
+    <rect x="168" y="164" width="10" height="10" fill="none" stroke="rgba(245,245,245,0.28)"/>
+  </g>
+
+  <!-- main column -->
+  <g>
+    <rect x="142" y="246" width="132" height="10" fill="#A3A3A3"/>
+    <rect x="142" y="288" width="694" height="48" fill="#F5F5F5"/>
+    <rect x="142" y="348" width="540" height="48" fill="#F5F5F5"/>
+    <rect x="142" y="408" width="372" height="48" fill="#F5F5F5"/>
+    <path d="M142 496H872" stroke="rgba(245,245,245,0.30)" stroke-width="1" stroke-dasharray="2 8"/>
+    <g fill="#A3A3A3">
+      <rect x="142" y="530" width="716" height="11" opacity="0.75"/>
+      <rect x="142" y="566" width="664" height="11" opacity="0.6"/>
+      <rect x="142" y="602" width="704" height="11" opacity="0.7"/>
+      <rect x="142" y="638" width="588" height="11" opacity="0.55"/>
+      <rect x="142" y="674" width="676" height="11" opacity="0.65"/>
+      <rect x="142" y="710" width="392" height="11" opacity="0.5"/>
+    </g>
+    <rect x="142" y="760" width="4" height="72" fill="#F5F5F5"/>
+    <rect x="166" y="764" width="520" height="12" fill="#F5F5F5" opacity="0.9"/>
+    <rect x="166" y="792" width="440" height="12" fill="#F5F5F5" opacity="0.6"/>
+    <rect x="166" y="820" width="310" height="12" fill="#F5F5F5" opacity="0.35"/>
+  </g>
+
+  <!-- sidebar -->
+  <path d="M944 220V830" stroke="rgba(245,245,245,0.20)" stroke-width="1" stroke-dasharray="2 8"/>
+  <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18" letter-spacing="3" fill="#A3A3A3">
+    <text x="990" y="252">INDEX</text>
+  </g>
+  <g>
+    <g transform="translate(990 300)">
+      <rect x="0" y="0" width="10" height="10" fill="#F5F5F5"/>
+      <rect x="28" y="0" width="250" height="10" fill="#F5F5F5"/>
+    </g>
+    <path d="M990 342H1410" stroke="rgba(245,245,245,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+    <g transform="translate(990 374)">
+      <rect x="0" y="0" width="10" height="10" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+      <rect x="28" y="0" width="300" height="10" fill="#A3A3A3" opacity="0.6"/>
+    </g>
+    <path d="M990 416H1410" stroke="rgba(245,245,245,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+    <g transform="translate(990 448)">
+      <rect x="0" y="0" width="10" height="10" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+      <rect x="28" y="0" width="210" height="10" fill="#A3A3A3" opacity="0.5"/>
+    </g>
+    <path d="M990 490H1410" stroke="rgba(245,245,245,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+    <g transform="translate(990 522)">
+      <rect x="0" y="0" width="10" height="10" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+      <rect x="28" y="0" width="270" height="10" fill="#A3A3A3" opacity="0.55"/>
+    </g>
+    <path d="M990 564H1410" stroke="rgba(245,245,245,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+    <g transform="translate(990 596)">
+      <rect x="0" y="0" width="10" height="10" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+      <rect x="28" y="0" width="176" height="10" fill="#A3A3A3" opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- orbital glyph -->
+  <g transform="translate(1236 738)" fill="none">
+    <circle r="76" stroke="rgba(245,245,245,0.4)" stroke-width="1" stroke-dasharray="2 8"/>
+    <circle r="54" stroke="#F5F5F5" stroke-width="1.5"/>
+    <ellipse rx="98" ry="30" transform="rotate(-22)" stroke="rgba(245,245,245,0.35)" stroke-width="1"/>
+    <circle r="9" fill="#F5F5F5" stroke="none"/>
+  </g>
+
+  <!-- dust -->
+  <g fill="#F5F5F5">
+    <circle cx="1408" cy="186" r="1.5" opacity="0.55"/>
+    <circle cx="95" cy="112" r="1.5" opacity="0.4"/>
+    <circle cx="1524" cy="806" r="1.6" opacity="0.5"/>
+    <circle cx="70" cy="880" r="1.4" opacity="0.45"/>
+    <circle cx="760" cy="92" r="1.2" opacity="0.4"/>
+  </g>
+
+  <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18" letter-spacing="3" fill="#A3A3A3">
+    <text x="1536" y="948" text-anchor="end">READ / REFINE / SHARE</text>
+    <text x="64" y="948">LOG 02</text>
+  </g>
+
+  <g stroke="rgba(245,245,245,0.45)" stroke-width="1" fill="none">
+    <path d="M40 70V40H70"/>
+    <path d="M1530 40H1560V70"/>
+    <path d="M40 930V960H70"/>
+    <path d="M1530 960H1560V930"/>
+  </g>
+</svg>
